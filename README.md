@@ -26,7 +26,11 @@ Select **Edit dashboard** (the pencil) to customise it without YAML:
 - **Pages**: drag to reorder, remove with ✕. The Overview always comes first.
 - **Overview sections**: drag to reorder or remove.
 - **Overview cards**: remove the ones you don't want.
+- **Card sizes**: a size for each Overview card: Default, a Home Assistant tile (3 × 1 or 6 × 1) or the card's own sizes.
+- **Room tiles**: drag to reorder rooms or remove one to hide its tile (its view stays), the size of every room tile, and what each tile shows (primary reading, status, counts, area pictures, quick actions).
 - **Use my Home Assistant theme colour**: every card takes your theme's primary colour instead of HAD's page colours.
+
+To customise the devices inside a room, open the room and select **Customize room** at the top: resize, move, rename or hide each tile, add sections and set visibility rules. It's saved to your Home Assistant user.
 
 The dashboard keeps updating as you add devices and areas. To change single cards, select **Take control** in the same dialog: the dashboard becomes a regular one, and every card opens in its visual editor.
 
@@ -40,6 +44,11 @@ strategy:
   hide_sections: [rooms]
   section_order: [security]
   hide_cards: [weather]
+  card_sizes: {lighting: 2x1, weather: 3x1}
+  hide_rooms: [garage]
+  room_order: [living_room]
+  room_size: 2x1
+  room_options: {metric: humidity, showCounts: false}
   ha_theme: true
 ```
 
