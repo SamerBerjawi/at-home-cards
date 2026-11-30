@@ -24,13 +24,10 @@ Open **Settings → Dashboards → Add dashboard** and choose **At Home**. The d
 Select **Edit dashboard** (the pencil) to customise it without YAML:
 
 - **Pages**: drag to reorder, remove with ✕. The Overview always comes first.
-- **Overview sections**: drag to reorder or remove.
-- **Overview cards**: remove the ones you don't want.
-- **Card sizes**: a size for each Overview card: Default, a Home Assistant tile (3 × 1 or 6 × 1) or the card's own sizes.
 - **Room tiles**: drag to reorder rooms or remove one to hide its tile (its view stays), the size of every room tile, and what each tile shows (primary reading, status, counts, area pictures, quick actions).
 - **Use my Home Assistant theme colour**: every card takes your theme's primary colour instead of HAD's page colours.
 
-To customise the devices inside a room, open the room and select **Customize room** at the top: resize, move, rename or hide each tile, add sections and set visibility rules. It's saved to your Home Assistant user.
+To customise a page, open it and select **Customize page** at the top (in a room, **Customize room**): show, hide, move and resize each card, from the room sizes up to full width. In a room you can also rename tiles, add sections and set visibility rules. The Overview works the same way. Each page's layout is saved to your Home Assistant user.
 
 The dashboard keeps updating as you add devices and areas. To change single cards, select **Take control** in the same dialog: the dashboard becomes a regular one, and every card opens in its visual editor.
 
@@ -41,10 +38,6 @@ strategy:
   type: custom:at-home
   hide_views: [network]
   view_order: [media, energy]
-  hide_sections: [rooms]
-  section_order: [security]
-  hide_cards: [weather]
-  card_sizes: {lighting: 2x1, weather: 3x1}
   hide_rooms: [garage]
   room_order: [living_room]
   room_size: 2x1
@@ -63,7 +56,7 @@ Search for **At Home** in the card picker. Every card has a visual editor with a
 | Energy | Energy now, Energy today, Energy flow (they use your HA Energy setup) |
 | Rooms | Room, Room page |
 | Entity tiles | Light, Fan, Switch, Scene, Climate, Cover, Sensor reading, Media player, Vacuum, Camera, Opening |
-| Pages | Energy, Security, Media, Mobility, Health, Vacuums, System, Network (for a panel view) |
+| Pages | Overview, Energy, Security, Media, Mobility, Health, Vacuums, System, Network (for a panel view) |
 
 Overview cards find their entities on their own. Pick entities or rooms in the editor to limit them. Tap a card's corner arrow to open its details sheet. The Car card finds the car's battery, range and location sensors itself.
 
