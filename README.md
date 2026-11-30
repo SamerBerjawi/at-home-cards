@@ -1,109 +1,96 @@
 # At Home Cards
 
-Custom Lovelace cards for Home Assistant, adapted from the [HAD dashboard](https://github.com/SamerBerjawi/had-homeassistantdashboard).
+Custom Lovelace cards for Home Assistant, adapted from the [HAD dashboard](https://github.com/SamerBerjawi/had-homeassistantdashboard): HAD's overview widgets, room tiles, entity tiles and whole pages, plus an **At Home** dashboard that builds itself from your home.
 
-The preview includes twelve overview cards. Future releases will bring more of HAD's overview cards, room tiles, and entity cards to Lovelace.
-
-## Install the preview
+## Install
 
 1. In Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link** and connect GitHub if prompted.
 2. Enter `SamerBerjawi/at-home-cards` and choose **Dashboard** if asked for a type.
 3. Open **At Home Cards**, select **Install**, then reload Home Assistant in your browser.
-4. Edit a dashboard and select **Add card**, then choose **At Home People** or **At Home Lighting**.
+4. Create the **At Home** dashboard (below), or edit any dashboard, select **Add card** and search for **At Home**.
 
 If you manage dashboard resources in YAML, add the JavaScript module URL shown by Marketplace during installation.
 
-## People card
+The cards run in Home Assistant using its current session. Settings you change inside a card (room appearance, photos, page options) are saved to your Home Assistant user, so they follow you to every device and the Companion app.
 
-The People card shows who is home, who is away, and named zones such as work or school. It displays entity photos or initials. Select a portrait to open the person’s HAD details sheet.
+## At Home dashboard
 
-Leave the entity selector empty to use visible `person` entities automatically, with device trackers as a fallback if there are no visible people. Select entities to show a specific household or group. You can also add a title and resize the card in the **Layout** tab of a Sections dashboard.
+Open **Settings → Dashboards → Add dashboard** and choose **At Home**. The dashboard has:
+
+- **Overview**: HAD's sections (Rooms, Climate, People, Lights, Security, Energy, Media and more) with only the cards your home can use.
+- **Rooms**: a room tile per area, grouped by floor. Each room opens its own view with the whole HAD Room page.
+- **Pages**: Energy, Security, Media, Mobility, Health, Vacuums, System and Network, each added only when your home has what it needs (HA Energy set up, an alarm or lock, a media player, a vehicle, a phone with health sensors, a vacuum, System Monitor or a NAS, a router or AdGuard Home).
+
+Select **Edit dashboard** (the pencil) to customise it without YAML:
+
+- **Pages**: drag to reorder, remove with ✕. The Overview always comes first.
+- **Overview sections**: drag to reorder or remove.
+- **Overview cards**: remove the ones you don't want.
+- **Use my Home Assistant theme colour**: every card takes your theme's primary colour instead of HAD's page colours.
+
+The dashboard keeps updating as you add devices and areas. To change single cards, select **Take control** in the same dialog: the dashboard becomes a regular one, and every card opens in its visual editor.
+
+In YAML the same options are:
 
 ```yaml
-type: custom:at-home-people-card
-title: Household
-entities:
-  - person.alex
-  - person.jordan
+strategy:
+  type: custom:at-home
+  hide_views: [network]
+  view_order: [media, energy]
+  hide_sections: [rooms]
+  section_order: [security]
+  hide_cards: [weather]
+  ha_theme: true
 ```
 
-The cards run in Home Assistant using its current session. This repository distributes the built JavaScript module.
+## Cards
 
-## Lighting card
+Search for **At Home** in the card picker. Every card has a visual editor with an optional title and **Use my Home Assistant theme colour**.
 
-Add **At Home Lighting** (`custom:at-home-lighting-card`) to discover lights automatically, or select specific lights in the editor. Use the expand arrow to open the room list, search lights, switch them individually or together, and adjust supported brightness controls.
+| Group | Cards |
+| --- | --- |
+| Overview | People, Car, Lighting, Switches, Fans, Scenes, Areas, Doors & windows, Weather, Thermostat, Media, Vacuums, Cameras |
+| Security | Alarm, Locks, Motion, Safety |
+| Energy | Energy now, Energy today, Energy flow (they use your HA Energy setup) |
+| Rooms | Room, Room page |
+| Entity tiles | Light, Fan, Switch, Scene, Climate, Cover, Sensor reading, Media player, Vacuum, Camera, Opening |
+| Pages | Energy, Security, Media, Mobility, Health, Vacuums, System, Network (for a panel view) |
 
-## Widget size
+Overview cards find their entities on their own. Pick entities or rooms in the editor to limit them. Tap a card's corner arrow to open its details sheet. The Car card finds the car's battery, range and location sensors itself.
 
-Open the card editor and select a tile size. The four HAD presets are 1×1, 2×1, 1×2, and 2×2. In a Sections dashboard, one unit spans six Home Assistant grid columns (half a section) and three rows. Larger presets multiply those spans. Selecting a preset clears any saved width and height overrides so Home Assistant uses the recommended size. After upgrading, reselect your preset and save once. Masonry controls its own column widths. In YAML, use values such as `size: 1x2`.
+## Sizes
 
-## Overview cards
+Choose a tile size in the card editor: 1×1, 2×1, 1×2 or 2×2 (one unit is six Home Assistant columns and three rows). Selecting a preset clears your Layout-tab overrides.
 
-In the dashboard card picker, search for **At Home**. The collection includes People, Lighting, Switches, Fans, Scenes, Areas, Doors & windows, Weather, Thermostat, Media, Vacuums, and Cameras. Each card has an entity or area selector, an optional title, the size presets supported by its HAD widget, and an expandable details sheet. The Cameras widget uses Small, Wide, and Large. A saved 1×2 Cameras preset uses Wide.
+In a Sections dashboard you can also drag any card down to **3 columns × 1 row** in the **Layout** tab. Smaller than its design, a card turns into a tile like Home Assistant's own: icon, name and state in one row, stacked at two rows or three columns, and the icon alone at 3 × 1. A tap opens its details. Entity tiles and the Room tile switch to HAD's compact tile instead.
 
-The cards render HAD’s overview widgets and Pro sheets. Weather includes the Sky, Minimal, and Trend designs. Selecting a room opens the HAD Room page in a full-screen Lovelace dialog. Cameras use the installed WebRTC Camera player when available, with the Home Assistant player as the default on installations without WebRTC Camera. Available actions, camera playback, history, and forecasts depend on the selected integration and its capabilities.
+## Rooms
+
+**At Home Room** shows one area with HAD's Rooms tile; **At Home Areas** shows several. In the editor, **Open rooms** chooses a pop-up with the HAD Room page or the room's own view (the subviews the At Home dashboard creates, path `room-<area id>`).
+
+The Room card's editor also sets the primary reading (temperature or humidity), what the tile shows (readings, status, activity, counts) and which quick actions it offers. They are saved under `room_options`. Enable **Area pictures** to use the picture assigned to the area in Home Assistant. Use the Room-only `2x0.5` preset for a compact horizontal tile.
 
 ## Camera streams
 
-By default, At Home Cameras passes the selected camera entity to the player. If your working WebRTC Camera card uses a go2rtc stream name, RTSP URL, or a list of streams, copy its playback options under the corresponding camera entity in the At Home card’s YAML editor.
+Cameras use the WebRTC Camera card's player when it is installed, and Home Assistant's own player otherwise. With WebRTC Camera installed, the Cameras and Camera entity editors show **Camera streams**: one field per camera for a go2rtc stream name or camera URL. Leave it empty to play the camera entity itself. Other WebRTC Camera options go in YAML under the same camera:
 
 ```yaml
 type: custom:at-home-cameras-card
-entities:
-  - camera.front_door
 webrtc:
   camera.front_door:
     url: front_door_hd
     mode: webrtc
 ```
 
-Open the Cameras Pro sheet to play the selected stream. Compact tile designs can show a still preview.
+## Entity tiles
 
-## Room card
+Choose an **At Home** entity card and one entity. Larger sizes show more controls when the device supports them.
 
-Choose **At Home Room** to show one Home Assistant area using HAD’s Rooms page tile. Select the room and tile size in the visual editor. A tap on the tile opens the selected area’s HAD Room page. Room edits made in ATC are saved for the current Home Assistant user in the browser. Quick actions depend on the devices assigned to that area. Use **At Home Areas** for the multi-room overview.
-
-```yaml
-type: custom:at-home-room-card
-area: living_room
-size: 2x1
-```
-
-Each Room card has its own appearance and quick-action settings in the visual editor. Enable **Area pictures** to use the picture assigned to the area in Home Assistant. Choose temperature or humidity as the primary reading, control the visibility of readings, status, activity, and counts, and choose which quick actions the tile can offer. The compact tile supports a lights action. Standard and expanded tiles can show up to two and three available actions respectively. The editor saves these settings under `room_options`.
-
-Room tiles adapt to their rendered dimensions. Use the Room-only `2x0.5` preset for a compact horizontal tile (12 columns by 2 Sections rows). A full-height narrow tile stacks the controls above the room name and reading. Taller tiles can also show wrapped activity details.
-
-## Entity cards
-
-Choose an **At Home** entity card and choose one entity in the visual editor. Each supports an optional display name and five tile sizes. The larger layouts expose additional controls when supported by the device.
-
-| Batch | HAD entity tiles | Status |
-| --- | --- | --- |
-| 1 | Light, Fan | Updated in v0.2.14 |
-| 2 | Switch (including plugs and helpers), Scene (including scripts and buttons) | Available in v0.2.14 |
-| 3 | Climate, Cover, Sensor reading | Available in v0.2.15 |
-| 4 | Media player, Vacuum | Available in v0.2.17 |
-| 5 | Camera, Opening | Available in v0.2.18 |
-| Deferred | Lock, Motion, Safety, Car | Revisit with Security and Mobility |
-
-The entity editor can require confirmation before a power toggle or scene run. Switch Entity accepts switches and input booleans. Its display role can be automatic, switch, plug, helper, or light. Scene Entity accepts scenes, scripts, and buttons and dispatches the matching Home Assistant service.
-
-### Climate, Cover and Sensor Reading
-
-Choose **At Home Climate Entity** for a thermostat with HAD’s target-temperature ruler and HVAC mode selector. Target increments follow the entity’s reported step and the Home Assistant temperature unit.
-
-Choose **At Home Cover Entity** for blinds, shades or other covers. Position-reporting covers use HAD’s position ladder. Open/close-only covers show the two endpoints. The larger compositions also expose Stop while a supported cover is moving.
-
-Choose **At Home Sensor Reading Entity** for a numeric sensor. It uses the sensor’s reported unit and HAD’s status and comfort bands where defined. All three cards accept a single entity and support the five entity tile sizes.
-
-### Media Player and Vacuum
-
-Choose **At Home Media Player Entity** and select one media player. The tile shows artwork and track information. Larger layouts add transport controls and playback progress, with shuffle and repeat in the large layout.
-
-Choose **At Home Vacuum Entity** and select one vacuum. The HAD Dock tile shows the robot’s state and battery when reported. Its primary action changes between Start, Pause, Resume, and Retry. Dock appears in the wide, tall, and large layouts. Both cards respect the capabilities reported by the selected device.
-
-### Camera and Opening
-
-Choose **At Home Camera Entity** for one camera. The HAD Window tile starts with the camera snapshot. Tap the tile to go live, then tap again to return to the snapshot. The tile uses an installed WebRTC Camera player or Home Assistant’s native camera player. To use a named go2rtc stream, put the same per-camera `webrtc` options shown above on the entity card.
-
-Choose **At Home Opening Entity** for a door, window, garage-door, or opening sensor. The tile shows its current state, battery when reported, and a 24-hour timeline when Home Assistant Recorder returns data. Both cards have a visual editor and five tile sizes.
+- **Light, Fan, Switch, Scene**: the editor can ask for confirmation before a power toggle or scene run. Switch accepts switches and input booleans and can be shown as a switch, plug, helper or light. Scene accepts scenes, scripts and buttons.
+- **Climate**: HAD's target ruler and HVAC mode selector, in the entity's temperature step and unit.
+- **Cover**: a position ladder, or open and close for covers without a position; Stop while moving.
+- **Sensor reading**: a numeric sensor with its unit and HAD's comfort bands.
+- **Media player**: artwork and track; transport controls and progress in larger sizes.
+- **Vacuum**: state, battery, and Start, Pause, Resume or Retry; Dock in larger sizes.
+- **Camera**: a snapshot; tap to go live and tap again to stop.
+- **Opening**: a door, window or garage sensor with its state, battery and a 24-hour timeline.
