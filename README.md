@@ -27,7 +27,7 @@ Select **Edit dashboard** (the pencil) to customise it without YAML:
 - **Room tiles**: drag to reorder rooms or remove one to hide its tile (its view stays), the size of every room tile, and what each tile shows (primary reading, status, counts, area pictures, quick actions).
 - **Use my Home Assistant theme colour**: every card takes your theme's primary colour instead of HAD's page colours.
 
-To customise a page, open it and select **Customize page** at the top (in a room, **Customize room**): show, hide, move and resize each card, from the room sizes up to full width. In a room you can also rename tiles, add sections and set visibility rules. The Overview works the same way. Each page's layout is saved to your Home Assistant user.
+To customise a page, open it and select **Customize page** at the top (in a room, **Customize room**): show, hide, move and resize each card, from the room sizes up to full width. In a room you can also rename tiles, add sections and set visibility rules. The Overview works the same way. Media keeps its fixed layout. Each page's layout is saved to your Home Assistant user.
 
 The dashboard keeps updating as you add devices and areas. To change single cards, select **Take control** in the same dialog: the dashboard becomes a regular one, and every card opens in its visual editor.
 
