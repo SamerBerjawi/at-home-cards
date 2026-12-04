@@ -2,6 +2,16 @@
 
 Custom Lovelace cards for Home Assistant, adapted from the [HAD dashboard](https://github.com/SamerBerjawi/had-homeassistantdashboard): HAD's overview widgets, room tiles, entity tiles and whole pages, plus an **At Home** dashboard that builds itself from your home.
 
+![Overview](https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/desktop-overview.png)
+
+| Rooms | Energy | Security |
+| --- | --- | --- |
+| ![Rooms](https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/desktop-rooms.png) | ![Energy](https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/desktop-energy.png) | ![Security](https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/desktop-security.png) |
+
+| Overview on a phone | Rooms on a phone | Energy on a phone |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/mobile-overview.png" width="260" alt="Overview on a phone"> | <img src="https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/mobile-rooms.png" width="260" alt="Rooms on a phone"> | <img src="https://raw.githubusercontent.com/SamerBerjawi/at-home-cards/main/images/mobile-energy.png" width="260" alt="Energy on a phone"> |
+
 ## Install
 
 1. In Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link** and connect GitHub if prompted.
