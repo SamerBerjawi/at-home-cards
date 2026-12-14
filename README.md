@@ -106,3 +106,9 @@ Choose an **At Home** entity card and one entity. Larger sizes show more control
 - **Vacuum**: state, battery, and Start, Pause, Resume or Retry; Dock in larger sizes.
 - **Camera**: a snapshot; tap to go live and tap again to stop.
 - **Opening**: a door, window or garage sensor with its state, battery and a 24-hour timeline.
+
+## Source & license
+
+The compiled files in `dist/` are built automatically from tagged commits (`cards-vX.Y.Z`) in the [HAD-HomeAssistantDashboard](https://github.com/SamerBerjawi/HAD-HomeAssistantDashboard) repository (see [`packages/lovelace-cards`](https://github.com/SamerBerjawi/HAD-HomeAssistantDashboard/tree/feature/pro-ui/packages/lovelace-cards), [`src/pro`](https://github.com/SamerBerjawi/HAD-HomeAssistantDashboard/tree/feature/pro-ui/src/pro), and the release workflow [`.github/workflows/ahc-release.yml`](https://github.com/SamerBerjawi/HAD-HomeAssistantDashboard/blob/feature/pro-ui/.github/workflows/ahc-release.yml)). Each release commit and GitHub Release notes the exact source commit SHA it was built from.
+
+Both At Home Cards and HAD are licensed under the [MIT License](LICENSE). Third-party copyright and MIT license notices for adapted UI components (Kokonut UI, bklit UI, Magic UI) are included in [NOTICE](NOTICE).
